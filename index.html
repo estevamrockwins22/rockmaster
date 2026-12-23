@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCKMASTER AI STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>ROCKMASTER AI</h1>
+<label class="btn" title="WAV, MP3, OGG, FLAC, AIFF (conforme o navegador)">Importar faixas<input id="file" type="file" multiple accept="audio/*" hidden></label>
+<button id="play" title="Atalho: Espaço">Tocar</button><button id="stop">Parar</button>
+<button id="ab" title="Atalho: B">A/B: Processado</button><output id="time">0:00.0</output>
+<button id="save">Salvar preset</button><button id="load">Carregar preset</button><button id="reset">Restaurar</button>
+<output id="status">Importe faixas para começar</output></header>
+<main>
+<section><h2>Timeline</h2><p class="hint">Arraste uma forma de onda para mudar o início da faixa.</p><div id="timeline"></div></section>
+<section><h2>Mesa de mixagem</h2><div id="mixer"></div></section>
+<section><h2>Master e masterização assistida</h2>
+<p class="hint">Análise e perfis são algoritmos DSP locais, não um modelo de IA generativa.</p>
+<select id="profile"></select> <button id="analyze">Analisar mix</button> <button id="auto">Masterizar</button>
+<pre id="report">Sem análise.</pre><div id="master"></div></section>
+<section><h2>Analisadores</h2><canvas id="spec" width="600" height="180"></canvas><canvas id="scope" width="180" height="180"></canvas><output id="meters"></output></section>
+<section><h2>Exportar WAV</h2>
+<select id="rate"><option>44100</option><option selected>48000</option><option>88200</option><option>96000</option></select>
+<select id="bits"><option value="16">16-bit PCM</option><option value="24" selected>24-bit PCM</option><option value="32">32-bit float</option></select>
+<label><input id="norm" type="checkbox"> Normalizar pico em -1 dBFS</label> <button id="export">Exportar</button></section>
+</main><script src="script.js"></script></body></html>
